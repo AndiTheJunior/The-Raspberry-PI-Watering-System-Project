@@ -1,0 +1,114 @@
+# 🌱 Smart Water Irrigation System
+
+A complete IoT irrigation system combining C++ hardware control.
+
+## 🏗️ Architecture
+
+```
+┌─────────────────┐    ┌─────────────────┐
+│   Raspberry Pi  │    │     Terminal    │
+│                 │    │                 │
+│ • Temperature   │    │ • Live Sensors  │
+│ • Humidity      │◄──►│ • System Logs   │
+│ • Soil Moisture │    │ • Manual Control│
+│ • Water Pump    │    │                 │
+│ • Servo Motor   │    │                 │
+│ • OLED Display  │    │                 │
+└─────────────────┘    └─────────────────┘
+```
+
+## 🚀 Quick Start
+
+### 1. Clone & Setup
+```bash
+git clone <your-repo-url>
+cd water-irrigation-system
+```
+
+### 2. Build C++ Backend
+```bash
+cd raspberry-pi
+make
+```
+
+## 📁 Project Structure
+
+```
+raspberry-pi-water-irrigation-system/
+├── raspberry-pi/           # C++ Hardware Control
+│   ├── main.cpp           # Main program
+│   ├── Makefile           # Build configuration  
+│   └── build/             # Compiled executables
+└── README.md              # This file
+```
+
+## 🔧 Hardware Simulation
+
+Since this is a demo without real hardware, the system simulates:
+
+- **Temperature Sensor** (DHT22): Random values 18-35°C
+- **Humidity Sensor** (DHT22): Random values 30-80%
+- **Soil Moisture**: Gradually decreases, increases after watering
+- **Water Pump**: Console logs when ON/OFF
+- **Servo Motor**: Shows angle position (0-180°)
+- **LCD Display**: Shows temp and moisture readings
+
+## 🎯 Features
+
+### Smart Irrigation Logic
+- Waters when soil moisture < 30%
+- Preventive watering when temp > 30°C and moisture < 50%
+- Calculates plant comfort score (0-100%)
+
+### Hardware Controls
+- 💧 Water pump automation
+- 🔄 Servo moisture indicator
+- 📺 LCD status display
+- 🌡️ Multi-sensor monitoring
+
+## 🛠️ Development
+
+### Build Commands
+```bash
+# C++ compilation
+cd raspberry-pi
+make              # Build system
+make test         # Build and test
+make clean        # Clean build files
+make debug        # Debug build
+
+### Adding New Sensors
+1. Add sensor reading function in `main.cpp`
+2. Update JSON output structure
+3. Add API endpoint in `server.js`
+4. Update frontend dashboard
+
+## 🎓 School Project Demo
+
+Perfect for demonstrating:
+- **C++ Programming**: Hardware simulation, algorithms
+- **System Integration**: Multiple technologies working together
+- **IoT Concepts**: Sensor data, automation, remote control
+
+## 🔧 Troubleshooting
+
+### C++ Compilation Issues
+```bash
+# Make sure g++ is installed
+g++ --version
+
+# Clean and rebuild
+make clean && make
+```
+
+## 👨‍💻 Contributors
+
+- Uyanda Ngcobo, Liseluse Magebhe, Andile Mbokazi
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+**Made with 🌱 for sustainable farming!**
